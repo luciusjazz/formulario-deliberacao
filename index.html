@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Deliberação Docente</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para a mensagem de sucesso/erro */
+        #form-message {
+            display: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+    <div class="bg-white w-full max-w-2xl mx-auto p-6 sm:p-8 rounded-xl shadow-lg border border-gray-200">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">Deliberação Docente</h1>
+            <p class="text-gray-600 mt-2">Parceria Estratégica: UFTM e Hospital Hélio Angotti</p>
+        </div>
+
+        <!-- Início do Formulário -->
+        <form id="deliberation-form" class="space-y-8">
+
+            <!-- Campo de E-mail -->
+            <div>
+                <label for="email" class="block text-lg font-semibold text-gray-900 mb-2">
+                    Seu E-mail
+                </label>
+                <input type="email" name="email" id="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3" placeholder="seu.email@uftm.edu.br">
+                <p class="mt-2 text-sm text-gray-500">O e-mail é necessário para validar a sua participação.</p>
+            </div>
+
+
+            <!-- Pergunta 1: Concordância com a proposta -->
+            <fieldset>
+                <legend class="text-lg font-semibold text-gray-900 mb-4">
+                    1. Você concorda com a proposta de parceria estratégica entre a UFTM e o Hospital Hélio Angotti, conforme documento anexo?
+                </legend>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <input id="concorda-sim" name="concordancia" type="radio" value="sim" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500" required>
+                        <label for="concorda-sim" class="ml-3 block text-md font-medium text-gray-700">Sim</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="concorda-nao" name="concordancia" type="radio" value="nao" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                        <label for="concorda-nao" class="ml-3 block text-md font-medium text-gray-700">Não</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="concorda-ressalvas" name="concordancia" type="radio" value="ressalvas" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                        <label for="concorda-ressalvas" class="ml-3 block text-md font-medium text-gray-700">Tenho ressalvas (especificar abaixo)</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Campo de Texto: Sugestões e Observações -->
+            <div>
+                <label for="sugestoes" class="block text-lg font-semibold text-gray-900 mb-2">
+                    2. Se você tiver ressalvas, sugestões ou observações, por favor escreva abaixo:
+                </label>
+                <textarea id="sugestoes" name="sugestoes" rows="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3" placeholder="Digite seus comentários aqui..."></textarea>
+            </div>
+
+            <!-- Pergunta 2: Interesse em participar -->
+            <fieldset>
+                <legend class="text-lg font-semibold text-gray-900 mb-4">
+                    3. Você tem interesse em participar da construção do Projeto Hospital do Futuro, caso seja aprovado?
+                </legend>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <input id="interesse-sim" name="interesse" type="radio" value="sim" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500" required>
+                        <label for="interesse-sim" class="ml-3 block text-md font-medium text-gray-700">Sim</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="interesse-nao" name="interesse" type="radio" value="nao" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                        <label for="interesse-nao" class="ml-3 block text-md font-medium text-gray-700">Não</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Botão de Envio -->
+            <div class="pt-4">
+                <button type="submit" id="submit-button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+                    Enviar Resposta
+                </button>
+            </div>
+        </form>
+        <!-- Fim do Formulário -->
+
+        <!-- Mensagem de feedback (sucesso/erro) -->
+        <div id="form-message"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('deliberation-form');
+        const submitButton = document.getElementById('submit-button');
+        const formMessage = document.getElementById('form-message');
+        
+        // !!! IMPORTANTE !!!
+        // COLE AQUI O URL DO SEU SCRIPT PUBLICADO NO GOOGLE APPS SCRIPT
+        const SCRIPT_URL = https://script.google.com/a/macros/uftm.edu.br/s/AKfycby0HPl6UB11NDpqu5hH0lStql0-KIjYdNISSkeNs78bnFG-9u89RQmw7tDbLBd-7z-T/exec;
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede o envio padrão do formulário
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Enviando...';
+
+            const formData = new FormData(form);
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    form.style.display = 'none'; // Esconde o formulário
+                    formMessage.textContent = 'Obrigado! Sua resposta foi registrada com sucesso.';
+                    formMessage.className = 'bg-green-100 text-green-800';
+                    formMessage.style.display = 'block';
+                } else {
+                    throw new Error(data.error || 'Ocorreu um erro desconhecido.');
+                }
+            })
+            .catch(error => {
+                formMessage.textContent = 'Erro ao enviar a resposta. Por favor, tente novamente. Detalhes: ' + error.message;
+                formMessage.className = 'bg-red-100 text-red-800';
+                formMessage.style.display = 'block';
+                submitButton.disabled = false;
+                submitButton.textContent = 'Enviar Resposta';
+            });
+        });
+    </script>
+</body>
+</html>
